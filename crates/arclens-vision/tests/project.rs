@@ -2,7 +2,7 @@
 //! fixture frame (no OCR), and, with the recognition model, what they read.
 //!
 //! ```sh
-//! ARCLENS_OCR_MODEL=/tmp/text-recognition.rten \
+//! ARCLENS_OCR_MODEL=/tmp/text-recognition.onnx \
 //!   cargo test -p arclens-vision --test project -- --include-ignored
 //! ```
 
@@ -63,7 +63,7 @@ fn finds_phase_and_rows_on_project_pages_only() {
 #[ignore = "needs ARCLENS_OCR_MODEL (see module docs)"]
 fn reads_titles_and_counts() {
     let model = std::env::var_os("ARCLENS_OCR_MODEL").map(PathBuf::from);
-    let model = model.expect("ARCLENS_OCR_MODEL must point at text-recognition.rten");
+    let model = model.expect("ARCLENS_OCR_MODEL must point at text-recognition.onnx");
     let reader = NameReader::from_model_file(&model).expect("model loads");
     let rows = |counts: [(u32, u32); 4], locked: bool| -> Vec<ProjectRow> {
         counts

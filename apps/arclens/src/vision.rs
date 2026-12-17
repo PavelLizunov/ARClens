@@ -957,9 +957,20 @@ fn ensure_model(paths: &Paths) -> anyhow::Result<PathBuf> {
     if let Some(path) = std::env::var_os(MODEL_ENV) {
         return Ok(path.into());
     }
-    let path = paths.cache.join("models").join("text-recognition.rten");
+    let path = paths
+        .cache
+        .join("models")
+        .join("text-recognition.onnx");
     if path.is_file() {
         return Ok(path);
+    }
+    // Keep an already-downloaded legacy .rten model usable when present.
+    let legacy = paths
+        .cache
+        .join("models")
+        .join("text-recognition.rten");
+    if legacy.is_file() {
+        return Ok(legacy);
     }
     tracing::info!(
         url = RECOGNITION_MODEL_URL,
@@ -978,7 +989,7 @@ fn ensure_model(paths: &Paths) -> anyhow::Result<PathBuf> {
             .await
     })?;
     std::fs::create_dir_all(path.parent().unwrap_or(&paths.cache))?;
-    let tmp = path.with_extension("rten.part");
+    let tmp = path.with_extension("onnx.part");
     std::fs::write(&tmp, &bytes)?;
     std::fs::rename(&tmp, &path)?;
     Ok(path)

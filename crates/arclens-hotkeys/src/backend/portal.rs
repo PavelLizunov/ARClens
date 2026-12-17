@@ -11,9 +11,11 @@
 //! installed with one for bindings to persist.
 
 use crate::{Action, Error};
+use ashpd::AppID;
 use ashpd::desktop::CreateSessionOptions;
 use ashpd::desktop::global_shortcuts::{BindShortcutsOptions, GlobalShortcuts, NewShortcut};
 use futures::StreamExt;
+use std::str::FromStr;
 
 impl From<ashpd::Error> for Error {
     fn from(error: ashpd::Error) -> Self {
@@ -37,6 +39,11 @@ pub fn init() -> Result<Guard, Error> {
 /// Fails fast if the portal is missing (e.g. GNOME < 48 or no
 /// xdg-desktop-portal running) so callers can fall back / warn the user.
 pub async fn listen(mut on_action: impl FnMut(Action)) -> Result<(), Error> {
+    // Host apps must register their desktop id before using portals on
+    // compositors such as Hyprland; without it GlobalShortcuts rejects the
+    // request with "An app id is required".
+    let app_id = AppID::from_str("io.github.Stay1444.ARClens")?;
+    ashpd::register_host_app(app_id).await?;
     let portal = GlobalShortcuts::new().await?;
     let session = portal
         .create_session(CreateSessionOptions::default())

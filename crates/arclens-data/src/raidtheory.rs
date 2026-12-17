@@ -27,9 +27,9 @@ use std::path::{Path, PathBuf};
 /// Attribution string stored in [`Catalog::source`].
 pub const SOURCE: &str = "RaidTheory/arcraiders-data (MIT)";
 
-/// The dataset's languages ARClens speaks (its keys: `en`, `es`). Names
-/// in the ones not shown become aliases, for matching the game's text.
-pub const LANGUAGES: [&str; 2] = ["en", "es"];
+/// The dataset's languages ARClens speaks (its keys: `en`, `es`, `ru`).
+/// Names in the ones not shown become aliases, for matching the game's text.
+pub const LANGUAGES: [&str; 3] = ["en", "es", "ru"];
 
 /// Loads a catalog from a local checkout / extracted archive of the dataset.
 #[derive(Debug, Clone)]

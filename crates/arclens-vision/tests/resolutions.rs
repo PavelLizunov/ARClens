@@ -367,7 +367,7 @@ fn same_answers_at_720p() {
 /// 720p is only printed. Needs the recognition model (see `tests/ocr.rs`):
 ///
 /// ```sh
-/// ARCLENS_OCR_MODEL=/tmp/text-recognition.rten \
+/// ARCLENS_OCR_MODEL=/tmp/text-recognition.onnx \
 ///   cargo test -p arclens-vision --release --test resolutions -- --ignored --nocapture
 /// ```
 ///

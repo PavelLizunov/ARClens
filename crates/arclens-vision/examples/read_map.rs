@@ -10,8 +10,8 @@ use std::path::PathBuf;
 fn main() -> anyhow::Result<()> {
     let dir = PathBuf::from(std::env::var("ARCLENS_OCR_DIR")?);
     let engine = OcrEngine::new(OcrEngineParams {
-        detection_model: Some(rten::Model::load_file(dir.join("text-detection.rten"))?),
-        recognition_model: Some(rten::Model::load_file(dir.join("text-recognition.rten"))?),
+        detection_model: Some(rten::Model::load_file(dir.join("text-detection.onnx"))?),
+        recognition_model: Some(rten::Model::load_file(dir.join("text-recognition.onnx"))?),
         ..OcrEngineParams::default()
     })?;
     for path in std::env::args().skip(1) {

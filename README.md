@@ -98,13 +98,15 @@ first, with Windows support too.
   upgrades, quests and projects still need against what you have, and
   earlier scans with what changed.
   ![Progress: stash](docs/assets/progress-stash.png)
-- **Settings**: language (English or Spanish; follows the system by
+- **Settings**: language (English, Spanish or Russian; follows the system by
   default), overlay size (80–150 %), background opacity, which corner the
   pinned card uses, how often data is refreshed, and server region.
   ![Settings tab](docs/assets/settings.png)
-- **Languages**: English and Spanish (Spain) for the app and the overlay.
-  Item, quest and station names come from the game data in that language,
-  and items are recognised whichever language the game itself is in.
+- **Languages**: English, Spanish (Spain) and Russian for the app and the
+  overlay. Item, quest and station names come from the game data in that
+  language. Screen-reading OCR currently recognises Latin script only: use
+  an English game client or a Cyrillic-capable OCR backend for a Russian
+  client.
   ![Items tab in Spanish](docs/assets/items-es.jpg)
 
 ### How the advice works

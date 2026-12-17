@@ -166,6 +166,18 @@ fn formats_with_arguments_and_plurals() {
         format_in(Lang::EsEs, "item-count", Some(&args(3))).unwrap(),
         "3 objetos"
     );
+    assert_eq!(
+        format_in(Lang::Ru, "item-count", Some(&args(1))).unwrap(),
+        "1 предмет"
+    );
+    assert_eq!(
+        format_in(Lang::Ru, "item-count", Some(&args(3))).unwrap(),
+        "3 предмета"
+    );
+    assert_eq!(
+        format_in(Lang::Ru, "item-count", Some(&args(5))).unwrap(),
+        "5 предметов"
+    );
 }
 
 #[test]
@@ -173,6 +185,8 @@ fn reads_locale_tags() {
     assert_eq!(Lang::from_tag("es-ES"), Some(Lang::EsEs));
     assert_eq!(Lang::from_tag("es_MX.UTF-8"), Some(Lang::EsEs));
     assert_eq!(Lang::from_tag("en-GB"), Some(Lang::En));
+    assert_eq!(Lang::from_tag("ru-RU"), Some(Lang::Ru));
+    assert_eq!(Lang::from_tag("ru_RU.UTF-8"), Some(Lang::Ru));
     assert_eq!(Lang::from_tag("de-DE"), None);
     assert_eq!(Lang::from_tag("C"), None);
 }
@@ -195,5 +209,9 @@ fn numbers_group_per_language() {
     assert_eq!(number(18_431), "18.431");
     assert_eq!(number(1500), "1500");
     assert_eq!(current(), Lang::EsEs);
+    set(Lang::Ru);
+    assert_eq!(number(18_431), "18\u{a0}431");
+    assert_eq!(number(1500), "1\u{a0}500");
+    assert_eq!(current(), Lang::Ru);
     set(Lang::En);
 }

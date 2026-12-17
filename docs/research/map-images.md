@@ -26,6 +26,7 @@ The images come from **RaidTheory/arcraiders-data** (MIT, allowed by
 | `stella-montis` (zlayers 2) | `stella_montis_lower.png` | 1.07661 | −1925.3 | −1133.1 | rms 7.8, max 12 | verified, baked-in labels |
 | `spaceport` | tiles `the-spaceport` | 1.56668 | −2204.8 | 258.7 | rms ~41, max 83 | **unverified** |
 | `riven-tides` | tiles `riven-tides` | 0.89341 | −2357.3 | −746.1 | rms ~62, max 80 | **unverified** |
+| `pendola-pass` | arctracker.io tiles `pendola-pass` | 0.82243 | −2737.54 | −2920.63 | fit < 0.1 | **unverified** (fit vs game pins, no recording) |
 
 For scale: one max-zoom pixel is 0.6–1.3 map units. A whole tiled map drawn
 1 000 px wide is 1/8 of max zoom, so 12 px of error becomes 1.5 screen px.

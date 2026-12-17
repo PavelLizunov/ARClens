@@ -17,6 +17,9 @@ pub const RAW_BASE: &str = "https://raw.githubusercontent.com/RaidTheory/arcraid
 /// alignment to marker coordinates.
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct MapImage {
+    /// URL prefix for `tiles` / `low_tiles` (default: [`RAW_BASE`]).
+    #[serde(default)]
+    pub base: Option<String>,
     /// Path template of the full-quality tiles (zoom 2 and up).
     pub tiles: String,
     /// Path template of the small tiles (zoom 0 and 1).
@@ -46,6 +49,7 @@ impl MapImage {
         };
         let (w, h) = self.size_at(zoom);
         let (cols, rows) = (w.div_ceil(self.tile_size), h.div_ceil(self.tile_size));
+        let base = self.base.as_deref().unwrap_or(RAW_BASE);
         (0..cols)
             .flat_map(|x| (0..rows).map(move |y| (x, y)))
             .map(|(x, y)| {
@@ -53,7 +57,7 @@ impl MapImage {
                     .replace("{z}", &zoom.to_string())
                     .replace("{x}", &x.to_string())
                     .replace("{y}", &y.to_string());
-                (x, y, format!("{RAW_BASE}{path}"))
+                (x, y, format!("{base}{path}"))
             })
             .collect()
     }
@@ -171,9 +175,16 @@ mod tests {
             "blue-gate",
             "spaceport",
             "riven-tides",
+            "pendola-pass",
         ] {
             assert!(map_image(map).is_some(), "{map}");
         }
+        let pendola = map_image("pendola-pass").unwrap();
+        assert!(
+            pendola.tile_urls(1)[0]
+                .2
+                .starts_with("https://cdn.arctracker.io/maps/tiles/pendola-pass/v2/low/1/0/0.webp")
+        );
         assert!(map_image("stella-montis").is_none());
         assert!(map_image("nowhere").is_none());
         assert_eq!(floors("dam"), &[]);

@@ -59,14 +59,14 @@ Useful environment variables:
 | `ARCLENS_MAP_DATA_DIR=dir` | Load markers from `dir/<map>.json` (saved MetaForge `game-map-data` responses, map ids as in `metaforge::MAPS`) instead of fetching |
 | `ARCLENS_REPLAY_DIR=crates/arclens-vision/tests/fixtures/frames` | Feed recorded frames to item detection instead of capturing the screen |
 | `ARCLENS_REPLAY_INTERVAL_MS=1500` | Time between replayed frames |
-| `ARCLENS_OCR_MODEL=/path/text-recognition.rten` | Use a local OCR model instead of downloading it to the cache |
+| `ARCLENS_OCR_MODEL=/path/text-recognition.onnx` | Use a local OCR model instead of downloading it to the cache |
 | `ARCLENS_OVERLAY_BIN=/path/to/arclens-overlay` | Overlay binary to launch |
 
 ## Translations
 
 Interface text lives in `crates/arclens-i18n/locales/<lang>/*.ftl`
 ([Fluent](https://projectfluent.org/fluent/guide/) syntax), one folder per
-language (`en`, `es-ES`):
+language (`en`, `es-ES`, `ru-RU`):
 
 - `common.ftl`: the item card (app and overlay); `app.ftl`: the app;
   `overlay.ftl`: the overlay; `game.ftl`: game names keyed by data id
@@ -78,7 +78,7 @@ language (`en`, `es-ES`):
   without a message.
 - A new language: a `Lang` variant, its folder, and the dataset key
   RaidTheory uses for it (`Lang::data_code`).
-- Try it: Settings → Language, or set `"language": "es-ES"` in
+- Try it: Settings → Language, or set `"language": "ru-RU"` in
   `settings.json`.
 
 ## Item detection (vision)
@@ -86,8 +86,8 @@ language (`en`, `es-ES`):
 - The app runs a background worker: frame → tooltip → OCR → catalogue match
   → `ShowHover` to the overlay, which draws the card beside the game's
   tooltip.
-- On first use it downloads the ocrs recognition model (~10 MB) to
-  `$XDG_CACHE_HOME/arclens/models/`.
+- On first use it downloads the ocrs recognition model (`text-recognition.onnx`, ~10 MB) to
+  `$XDG_CACHE_HOME/arclens/models/`; `ARCLENS_OCR_MODEL` points it at a local file instead.
 - Turn it on with the **"Detect items"** button, or start with
   `ARCLENS_VISION=1`.
   - The first time, KDE asks which screen to share. Pick the one the game is

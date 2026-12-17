@@ -4,9 +4,9 @@
 //! downloaded at runtime by the app):
 //!
 //! ```sh
-//! curl -o /tmp/text-recognition.rten \
-//!   https://ocrs-models.s3-accelerate.amazonaws.com/text-recognition.rten
-//! ARCLENS_OCR_MODEL=/tmp/text-recognition.rten \
+//! curl -o /tmp/text-recognition.onnx \
+//!   https://ocrs-models.s3-accelerate.amazonaws.com/text-recognition.onnx
+//! ARCLENS_OCR_MODEL=/tmp/text-recognition.onnx \
 //!   cargo test -p arclens-vision --release -- --ignored
 //! ```
 
@@ -45,7 +45,7 @@ const CASES: &[(&str, &[&str])] = &[
 #[ignore = "needs ARCLENS_OCR_MODEL (see module docs)"]
 fn reads_every_fixture_name_exactly() {
     let model = std::env::var_os("ARCLENS_OCR_MODEL").map(PathBuf::from);
-    let model = model.expect("ARCLENS_OCR_MODEL must point at text-recognition.rten");
+    let model = model.expect("ARCLENS_OCR_MODEL must point at text-recognition.onnx");
     let reader = NameReader::from_model_file(&model).expect("model loads");
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/frames");
 
@@ -94,7 +94,7 @@ const FOOTERS: &[(&str, Option<u32>)] = &[
 #[ignore = "needs ARCLENS_OCR_MODEL (see module docs)"]
 fn reads_footer_value_and_raid_context() {
     let model = std::env::var_os("ARCLENS_OCR_MODEL").map(PathBuf::from);
-    let model = model.expect("ARCLENS_OCR_MODEL must point at text-recognition.rten");
+    let model = model.expect("ARCLENS_OCR_MODEL must point at text-recognition.onnx");
     let mut analyzer =
         arclens_vision::Analyzer::new(NameReader::from_model_file(&model).expect("model loads"));
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/frames");
@@ -125,7 +125,7 @@ fn reads_footer_value_and_raid_context() {
 #[ignore = "needs ARCLENS_OCR_MODEL"]
 fn reads_map_labels() {
     let model = std::env::var_os("ARCLENS_OCR_MODEL").map(PathBuf::from);
-    let model = model.expect("ARCLENS_OCR_MODEL must point at text-recognition.rten");
+    let model = model.expect("ARCLENS_OCR_MODEL must point at text-recognition.onnx");
     let reader = NameReader::from_model_file(&model).expect("model loads");
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/map/dam_zoom_mid.jpg");
     let frame = image::open(path).unwrap().to_rgb8();

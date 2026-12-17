@@ -70,6 +70,21 @@
     "verified": "UNVERIFIED estimate: the 4 loot-zone labels (top-left anchored) fitted to the centroids of the loot-zone outlines baked into the image; no in-game recording",
     "residual_px": { "rms": 62, "max": 80 }
   },
+  "pendola-pass": {
+    "source": "arctracker",
+    "base": "https://cdn.arctracker.io/maps/tiles/",
+    "tiles": "pendola-pass/v2/high/{z}/{x}/{y}.webp",
+    "low_tiles": "pendola-pass/v2/low/{z}/{x}/{y}.webp",
+    "tile_size": 512,
+    "min_zoom": 0,
+    "max_zoom": 3,
+    "size": [8000, 8000],
+    "scale": 0.82243,
+    "tx": -2737.54,
+    "ty": -2920.63,
+    "verified": "UNVERIFIED estimate: arctracker.io Pendola Pass tiles (same v2 tile scheme as RaidTheory; RaidTheory has not published this map yet). Transform fitted to 71 ammo-crate pins from arctracker.io /api/v1/maps/pendola-pass/pins vs MetaForge game-map-data (residual < 0.01 arctracker map units), accounting for arctracker coordinateTransform identity and Leaflet y-up coordinates; no in-game recording.",
+    "residual_px": { "rms": 0.1, "max": 0.2 }
+  },
   "stella-montis": {
     "source": "raidtheory",
     "layers": [

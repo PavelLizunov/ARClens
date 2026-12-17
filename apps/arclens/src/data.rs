@@ -304,9 +304,9 @@ pub struct MapPicture {
 const FLOOR_IMAGE_WIDTH: u32 = 2000;
 
 /// The image of `map` (on `floor`, for maps with one image per floor), if
-/// it has one: from RaidTheory (cached on disk, or read from
-/// [`DATA_DIR_ENV`] when set), composed off the UI thread. Missing tiles
-/// are left transparent.
+/// it has one: from the map tile source (cached on disk, or read from
+/// [`DATA_DIR_ENV`] when set for RaidTheory tiles), composed off the UI
+/// thread. Missing tiles are left transparent.
 pub async fn load_map_image(
     paths: Paths,
     map: String,
@@ -316,10 +316,10 @@ pub async fn load_map_image(
     let cache = arclens_data::ImageCache::new(paths.cache.join("images"), http_client());
     let fetch = async |url: String| -> Result<Option<std::path::PathBuf>, String> {
         match &local {
-            Some(dir) => Ok(Some(
+            Some(dir) if url.starts_with(arclens_data::map_images::RAW_BASE) => Ok(Some(
                 dir.join(url.trim_start_matches(arclens_data::map_images::RAW_BASE)),
             )),
-            None => cache.fetch(&url).await.map_err(|e| e.to_string()),
+            _ => cache.fetch(&url).await.map_err(|e| e.to_string()),
         }
     };
     if let Some(floor) = arclens_data::map_images::floors(&map)

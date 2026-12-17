@@ -14,7 +14,7 @@ use std::path::Path;
 
 /// Where the recognition model is published by the ocrs project.
 pub const RECOGNITION_MODEL_URL: &str =
-    "https://ocrs-models.s3-accelerate.amazonaws.com/text-recognition.rten";
+    "https://ocrs-models.s3-accelerate.amazonaws.com/text-recognition.onnx";
 
 /// Padding around each line crop, in pixels, so glyph edges aren't clipped.
 const PAD: u32 = 6;
@@ -37,7 +37,7 @@ impl std::fmt::Debug for NameReader {
 }
 
 impl NameReader {
-    /// Loads the ocrs recognition model (`text-recognition.rten`).
+    /// Loads the ocrs recognition model (`text-recognition.onnx`).
     pub fn from_model_file(path: &Path) -> anyhow::Result<Self> {
         let load = || {
             rten::Model::load_file(path)

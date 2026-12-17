@@ -30,16 +30,19 @@ pub enum Lang {
     En,
     /// Spanish as written in Spain.
     EsEs,
+    /// Russian.
+    Ru,
 }
 
 impl Lang {
-    pub const ALL: [Self; 2] = [Self::En, Self::EsEs];
+    pub const ALL: [Self; 3] = [Self::En, Self::EsEs, Self::Ru];
 
-    /// BCP 47 tag, as saved in the settings: `en`, `es-ES`.
+    /// BCP 47 tag, as saved in the settings: `en`, `es-ES`, `ru-RU`.
     pub fn code(self) -> &'static str {
         match self {
             Self::En => "en",
             Self::EsEs => "es-ES",
+            Self::Ru => "ru-RU",
         }
     }
 
@@ -48,6 +51,7 @@ impl Lang {
         match self {
             Self::En => "English",
             Self::EsEs => "Español (España)",
+            Self::Ru => "Русский",
         }
     }
 
@@ -56,6 +60,7 @@ impl Lang {
         match self {
             Self::En => "en",
             Self::EsEs => "es",
+            Self::Ru => "ru",
         }
     }
 
@@ -70,6 +75,7 @@ impl Lang {
         match primary.as_str() {
             "en" => Some(Self::En),
             "es" => Some(Self::EsEs),
+            "ru" => Some(Self::Ru),
             _ => None,
         }
     }
@@ -85,12 +91,13 @@ impl Lang {
         match self {
             Self::En => 0,
             Self::EsEs => 1,
+            Self::Ru => 2,
         }
     }
 }
 
 /// `(language, its .ftl files)`.
-const RESOURCES: [(Lang, &[&str]); 2] = [
+const RESOURCES: [(Lang, &[&str]); 3] = [
     (
         Lang::En,
         &[
@@ -109,6 +116,15 @@ const RESOURCES: [(Lang, &[&str]); 2] = [
             include_str!("../locales/es-ES/game.ftl"),
         ],
     ),
+    (
+        Lang::Ru,
+        &[
+            include_str!("../locales/ru-RU/common.ftl"),
+            include_str!("../locales/ru-RU/app.ftl"),
+            include_str!("../locales/ru-RU/overlay.ftl"),
+            include_str!("../locales/ru-RU/game.ftl"),
+        ],
+    ),
 ];
 
 static CURRENT: AtomicU8 = AtomicU8::new(0);
@@ -122,6 +138,7 @@ pub fn set(lang: Lang) {
 pub fn current() -> Lang {
     match CURRENT.load(Ordering::Relaxed) {
         1 => Lang::EsEs,
+        2 => Lang::Ru,
         _ => Lang::En,
     }
 }
@@ -209,13 +226,15 @@ macro_rules! t {
 }
 
 /// `n` with the current language's thousands separator: `18,431` in
-/// English, `18.431` in Spanish (which leaves 4-digit numbers alone).
+/// English, `18.431` in Spanish (which leaves 4-digit numbers alone),
+/// `18 431` in Russian (with a no-break space).
 pub fn number(n: u32) -> String {
     let digits = n.to_string();
     let sep = match current() {
         Lang::En => ',',
         Lang::EsEs if digits.len() <= 4 => return digits,
         Lang::EsEs => '.',
+        Lang::Ru => '\u{00a0}',
     };
     let mut out = String::with_capacity(digits.len() + digits.len() / 3);
     for (i, c) in digits.chars().enumerate() {

@@ -1,6 +1,6 @@
 //! Debug helper: detect tooltips and OCR their names.
 //!
-//! `ARCLENS_OCR_MODEL=/path/text-recognition.rten \
+//! `ARCLENS_OCR_MODEL=/path/text-recognition.onnx \
 //!  cargo run -p arclens-vision --release --example read_names -- frames/*.jpg`
 
 use arclens_vision::{NameReader, PanelParams, find_panels, name_lines};
